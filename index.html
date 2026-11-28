@@ -1,0 +1,364 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Seman - Women Safety App | Offline-first safety for Android</title>
+  <meta name="description" content="Seman warns you before you reach a risk area and gets real help to you, even without internet. Offline-first Android app, piloting at Hawassa University." />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/download.css" />
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <div class="container nav__inner">
+    <a href="#top" class="brand" aria-label="Seman home">
+      <img src="assets/logo-icon.png" alt="Seman logo" />
+    </a>
+    <nav class="nav__links" id="navLinks" aria-label="Main">
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#offline">Offline</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#pilot">Pilot</a>
+      <a href="download.html" class="btn btn--pill btn--pink nav__cta">Download app</a>
+    </nav>
+    <button class="nav__toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero__glow hero__glow--a"></div>
+  <div class="hero__glow hero__glow--b"></div>
+  <div class="container hero__inner">
+    <div class="hero__copy reveal">
+      <span class="pill"><i class="dot"></i> Offline-first &middot; Android &middot; Hawassa University pilot</span>
+      <h1>Warned before you arrive.<br /><span class="grad">Reached when you can&rsquo;t reach out.</span></h1>
+      <p class="lead">Seman watches for community-reported risk areas in the background, cautions you early, and gets an alert to the people you trust &mdash; by push, SMS and automatic calls, even with no internet.</p>
+      <div class="hero__cta">
+        <a href="download.html" class="btn btn--pill btn--pink">Download the app</a>
+        <a href="#demo" class="btn btn--pill btn--ghost">Try the live demo &darr;</a>
+      </div>
+      <p class="fine">Seman never claims an area is safe and does not contact police. Alerts go to your Trusted Circle.</p>
+    </div>
+
+    <!-- MAP DEMO -->
+    <div class="map-card reveal" id="demo">
+      <div class="map-card__bar">
+        <span class="chip" id="demoStatus"><i class="dot dot--ok"></i> Monitoring</span>
+        <span class="map-card__meta">Zone data v12 &middot; demo data</span>
+        <div class="map-card__actions">
+          <button class="btn btn--sm btn--pink" id="demoPlay">&#9654; Start walk</button>
+          <button class="btn btn--sm btn--line" id="demoReset" aria-label="Reset demo">&#8634;</button>
+        </div>
+      </div>
+      <div class="map-card__stage">
+        <svg id="mapSvg" viewBox="0 0 800 480" role="img" aria-label="Animated map showing a walking route passing a candidate zone and an approved risk zone">
+          <defs>
+            <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M40 0H0V40" fill="none" stroke="rgba(255,255,255,.05)" stroke-width="1"/>
+            </pattern>
+            <radialGradient id="zoneGrad"><stop offset="0" stop-color="#f0508a" stop-opacity=".55"/><stop offset="1" stop-color="#f0508a" stop-opacity=".12"/></radialGradient>
+          </defs>
+          <rect width="800" height="480" fill="#160a1f"/>
+          <rect width="800" height="480" fill="url(#grid)"/>
+          <g stroke="rgba(255,255,255,.12)" stroke-width="10" fill="none" stroke-linecap="round">
+            <path d="M0 120 C150 140 260 90 420 110 S700 60 800 80"/>
+            <path d="M0 430 C200 410 300 460 520 420 S740 400 800 430"/>
+            <path d="M120 0 C140 150 100 300 150 480"/>
+            <path d="M470 0 C450 160 520 300 480 480"/>
+            <path d="M690 0 C700 120 650 260 710 480"/>
+          </g>
+          <g stroke="rgba(255,255,255,.07)" stroke-width="5" fill="none">
+            <path d="M0 250 H800"/><path d="M300 0 V480"/><path d="M600 0 V480"/>
+          </g>
+          <path d="M520 330 C580 300 700 310 760 350 C790 380 760 420 700 430 C620 440 540 400 520 330Z" fill="rgba(80,140,200,.14)"/>
+
+          <g id="zoneA">
+            <circle class="buf" cx="310" cy="300" r="100" />
+            <circle class="zone zone--cand" cx="310" cy="300" r="45" />
+            <text x="310" y="366" class="zlabel">Community-reported</text>
+          </g>
+          <g id="zoneB">
+            <circle class="buf" cx="600" cy="180" r="105" />
+            <circle class="zone zone--appr" cx="600" cy="180" r="50" />
+            <text x="600" y="120" class="zlabel zlabel--strong">Approved zone</text>
+          </g>
+
+          <path id="route" d="M60 380 C200 380 220 320 330 280 S480 215 560 190 S700 130 745 105" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>
+          <path id="routeDone" d="" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+          <g id="user" transform="translate(60 380)">
+            <circle r="22" fill="rgba(255,255,255,.12)"><animate attributeName="r" values="14;26;14" dur="2s" repeatCount="indefinite"/></circle>
+            <circle r="8" fill="#fff" stroke="#51194f" stroke-width="3"/>
+          </g>
+        </svg>
+
+        <div class="toast" id="toast" role="status" aria-live="polite">
+          <strong id="toastTitle"></strong><span id="toastBody"></span>
+        </div>
+
+        <div class="checkin" id="checkin" hidden>
+          <div class="checkin__ring"><b id="checkinCount">10</b></div>
+          <h3>Are you safe?</h3>
+          <p>Demo grace period is 10 s. The real default is 2 minutes (configurable).</p>
+          <div class="checkin__btns">
+            <button class="btn btn--dark" id="btnSafe">I am safe</button>
+            <button class="btn btn--pink" id="btnHelp">Send help</button>
+          </div>
+        </div>
+      </div>
+      <div class="map-card__log">
+        <div class="log__title">Decision log <span>what triggered &middot; what was sent &middot; to whom</span></div>
+        <ol id="demoLog"><li class="muted">Press &ldquo;Start walk&rdquo; to simulate background monitoring.</li></ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TARGETS STRIP -->
+<section class="strip">
+  <div class="container strip__grid">
+    <div class="stat reveal"><b>&le; 3 s</b><span>SOS to SMS / push handoff</span></div>
+    <div class="stat reveal"><b>2 min</b><span>Default check-in grace period</span></div>
+    <div class="stat reveal"><b>90 s</b><span>Before auto-calling contacts</span></div>
+    <div class="stat reveal"><b>500+</b><span>Zones checked on the device</span></div>
+  </div>
+  <p class="container strip__note">Proposed design targets to be validated in field testing &mdash; not measured results.</p>
+</section>
+
+<!-- FEATURES -->
+<section class="section" id="features">
+  <div class="container">
+    <div class="section__head reveal">
+      <span class="eyebrow">Features</span>
+      <h2>Detection, response and community &mdash; in that order.</h2>
+      <p>Seman&rsquo;s focus is detecting risk and getting help to you. Community features exist to feed and verify the data.</p>
+    </div>
+    <div class="bento">
+      <article class="card card--wide card--dark reveal">
+        <span class="tag">Automatic</span>
+        <h3>Background zone detection</h3>
+        <p>Geofences run on your phone with low-power location. Entering a zone triggers a local notice within 15 seconds, showing the zone, the reason and what happens next. Keeps working when the app is closed.</p>
+      </article>
+      <article class="card reveal">
+        <span class="tag">Early warning</span>
+        <h3>Approach caution</h3>
+        <p>A caution about 300 m or 2 minutes before a zone, plus a suggested &ldquo;route avoiding known risk zones&rdquo;.</p>
+      </article>
+      <article class="card reveal">
+        <span class="tag">Check-in</span>
+        <h3>Safety check-in &amp; journey timer</h3>
+        <p>&ldquo;Are you safe?&rdquo; with a visible countdown. No reply, or a duress PIN, creates an auto-alert.</p>
+      </article>
+      <article class="card card--pink reveal">
+        <span class="tag">SOS</span>
+        <h3>One-touch SOS</h3>
+        <p>From the home or lock screen, with a 5-second undo window. Never waits for a server or map.</p>
+      </article>
+      <article class="card reveal">
+        <span class="tag">People</span>
+        <h3>Trusted Circle</h3>
+        <p>Contacts consent first, set per-contact rules, and you can pause one instantly &mdash; even offline.</p>
+      </article>
+      <article class="card reveal">
+        <span class="tag">Community</span>
+        <h3>Anonymous reports &amp; map</h3>
+        <p>Seven categories, approximate public coordinates, no identity shown. 3+ nearby reports become a candidate zone.</p>
+      </article>
+      <article class="card reveal">
+        <span class="tag">Help nearby</span>
+        <h3>Offline help directory</h3>
+        <p>Verified police stations, hospitals, health centers, campus security and women&rsquo;s support organisations, one tap to call.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- APP SCREENS -->
+<section class="section section--tint" id="screens">
+  <div class="container split">
+    <div class="reveal">
+      <span class="eyebrow">Built for stress</span>
+      <h2>Big targets. Plain words. One hand.</h2>
+      <p>Critical actions are large, high-contrast and reachable with one hand. Check-in and alert screens appear full-screen over the lock screen with plain wording, and a discreet mode hides the app name and icon.</p>
+      <ul class="ticks">
+        <li>Home always shows detection status, zone data version, connectivity and battery impact</li>
+        <li>English first; Amharic and Afaan Oromo structure built in</li>
+        <li>Every automatic action is explainable in the decision log</li>
+      </ul>
+    </div>
+    <div class="phones reveal">
+      <div class="phone">
+        <div class="phone__top"><img src="assets/logo.png" alt="" /></div>
+        <div class="live-card"><i></i><div><b>Automatic detection on</b><span>Zone data v12 &middot; Offline ready</span></div></div>
+        <div class="live-card live-card--alert"><i></i><div><b>Approaching a zone</b><span>Poorly lit, reported by several women &middot; 280 m</span></div></div>
+        <div class="phone__sos"><button class="sos" aria-label="SOS demo">SOS</button><small>Hold or tap &middot; 5 s undo</small></div>
+        <div class="phone__nav"><span>Home</span><span>Map</span><span>Circle</span><span>Help</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section" id="how">
+  <div class="container">
+    <div class="section__head reveal">
+      <span class="eyebrow">How it works</span>
+      <h2>You just walk. Seman handles the rest.</h2>
+    </div>
+    <ol class="steps">
+      <li class="reveal"><b>01</b><h3>Monitor</h3><p>The phone watches zone geofences and approach buffers in the background.</p></li>
+      <li class="reveal"><b>02</b><h3>Caution</h3><p>An early notice before arrival; contacts get a heads-up only if you enabled it.</p></li>
+      <li class="reveal"><b>03</b><h3>Check in</h3><p>Inside an approved zone, &ldquo;Are you safe?&rdquo; starts the grace period.</p></li>
+      <li class="reveal"><b>04</b><h3>Alert</h3><p>No answer creates an auto-alert. Push and SMS go out together.</p></li>
+      <li class="reveal"><b>05</b><h3>Escalate</h3><p>If nobody acknowledges, the phone auto-calls contacts in order, then registered responders.</p></li>
+    </ol>
+    <p class="note reveal">Every automatic step shows a visible, cancellable prompt unless you chose otherwise. Candidate zones from reports only warn you &mdash; they never alert your contacts until an administrator approves them.</p>
+  </div>
+</section>
+
+<!-- ESCALATION -->
+<section class="section section--dark" id="ladder">
+  <div class="container split">
+    <div class="reveal">
+      <span class="eyebrow eyebrow--light">Escalation ladder</span>
+      <h2>An alert only matters if someone acts.</h2>
+      <p>The ladder runs on the phone with no server dependency and survives restarts and app kills. Seman never tells you help is coming until a contact has acknowledged.</p>
+    </div>
+    <ol class="ladder reveal">
+      <li><b>1</b><div><h4>Alert everyone at once</h4><p>All consenting contacts, on every available channel.</p></div></li>
+      <li><b>2</b><div><h4>Auto-call in priority order</h4><p>No acknowledgment in 90 s (configurable 30&ndash;300 s).</p></div></li>
+      <li><b>3</b><div><h4>Alert registered responders</h4><p>For example university security, registered in advance.</p></div></li>
+      <li><b>4</b><div><h4>Repeat until acknowledged</h4><p>Or until you cancel. If all fail, Seman says so plainly and offers one-tap emergency dialling.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- OFFLINE -->
+<section class="section" id="offline">
+  <div class="container split">
+    <div class="reveal">
+      <span class="eyebrow">Offline-first</span>
+      <h2>Safety functions never need internet.</h2>
+      <p>Detection, caution, check-in, SOS, your Trusted Circle, cached zones, reports and help locations all work with no data. Online is used only for sign-in, sync, report upload and push.</p>
+      <ul class="ticks">
+        <li>SMS fallback from your own SIM, queued and retried until delivered</li>
+        <li>Honest status per contact: queued, sent, delivered, acknowledged, failed</li>
+        <li>Warns you when SMS permission, SIM or airplane mode would block delivery</li>
+      </ul>
+    </div>
+    <div class="sms reveal" aria-label="Example alert SMS">
+      <div class="sms__bar">Example alert SMS &middot; demo data</div>
+      <div class="sms__bubble">
+        <b>SEMAN ALERT</b><br />
+        Demo User may need help.<br />
+        Reason: entered reported zone (poorly lit area)<br />
+        Time: 14:32 &middot; 7.0621, 38.4763<br />
+        maps link &middot; reply 1 to acknowledge
+      </div>
+      <div class="sms__meta">Fits in two SMS segments &middot; readable without the app</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRIVACY -->
+<section class="section section--tint" id="privacy">
+  <div class="container">
+    <div class="section__head reveal">
+      <span class="eyebrow">Privacy by design</span>
+      <h2>Your location stays yours.</h2>
+    </div>
+    <div class="grid3">
+      <div class="card reveal"><h3>On-device detection</h3><p>Zone checks run on your phone. Continuous location is never uploaded unless an alert or sharing session is active.</p></div>
+      <div class="card reveal"><h3>Admins can&rsquo;t see you</h3><p>Administrators never see live or alert locations. Every admin change is written to an append-only audit log.</p></div>
+      <div class="card reveal"><h3>Anonymous reports</h3><p>Public reports show no identity, and precise coordinates are reduced before publication.</p></div>
+      <div class="card reveal"><h3>Expiring links</h3><p>Alert and trail links shared with contacts expire and can be revoked. Server trails are deleted 24 h after an alert closes (proposed).</p></div>
+      <div class="card reveal"><h3>You decide</h3><p>Export or permanently delete your data. Mute zones, pause detection, set home places where alerts are suppressed.</p></div>
+      <div class="card reveal"><h3>Never sold</h3><p>Location data is never sold or used for advertising.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- HONEST LIMITS -->
+<section class="section">
+  <div class="container">
+    <div class="limits reveal">
+      <h2>What Seman does not do</h2>
+      <ul>
+        <li>It does not dispatch police or emergency services, and cannot guarantee rescue.</li>
+        <li>It never says an area is safe. No zone does not mean safe.</li>
+        <li>It does not predict crime or identify individuals.</li>
+        <li>Reports are community-submitted and unverified unless reviewed.</li>
+      </ul>
+      <p>If you are in danger, call your local emergency number &mdash; Seman offers one-tap dialling.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PILOT -->
+<section class="section section--dark" id="pilot">
+  <div class="container">
+    <div class="section__head reveal">
+      <span class="eyebrow eyebrow--light">Pilot &middot; Hawassa University</span>
+      <h2>Built in the order that proves it works.</h2>
+      <p>The MVP proves one thing: the app detects entry into a zone offline and gets an alert to a person who acknowledges it. Tested on real low-end phones first.</p>
+    </div>
+    <div class="road reveal">
+      <div class="road__col"><h4>Must (MVP)</h4>
+        <span>Setup &amp; permissions</span><span>Trusted Circle</span><span>SOS, ladder &amp; SMS fallback</span><span>Offline zones &amp; caution</span><span>Check-in &amp; auto-escalation</span><span>Help directory</span><span>Reports &amp; candidate zones</span><span>Admin console</span></div>
+      <div class="road__col"><h4>Should</h4>
+        <span>Duress PIN</span><span>Alternative SOS trigger</span><span>SMS-reply acknowledgment</span><span>Responder role</span><span>Offline maps</span><span>Route avoiding zones</span><span>Statistics</span></div>
+      <div class="road__col"><h4>Future</h4>
+        <span>Movement-based detection</span><span>Button-phone (SMS-only) mode</span><span>Server-sent SMS</span><span>iOS</span><span>Emergency-service partnership</span></div>
+    </div>
+    <p class="note note--light">Adults only (18+). Legal review under Ethiopia&rsquo;s Proclamation No. 1321/2024 is required before real-user deployment.</p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq">
+  <div class="container container--narrow">
+    <div class="section__head reveal"><span class="eyebrow">FAQ</span><h2>Questions, answered plainly.</h2></div>
+    <details class="reveal"><summary>Does it work without internet?</summary><p>Yes. Detection, check-in, SOS and your Trusted Circle run on the phone. Alerts go by SMS from your own SIM when data is unavailable, so you need SMS credit.</p></details>
+    <details class="reveal"><summary>Will it call the police?</summary><p>No. Seman has no police integration. Alerts and calls go to your trusted contacts and registered responders, and the app offers one-tap dialling of local emergency numbers.</p></details>
+    <details class="reveal"><summary>Where do risk zones come from?</summary><p>Administrator-created zones, and candidate zones from 3+ nearby anonymous reports. Candidates only warn you until an administrator approves them.</p></details>
+    <details class="reveal"><summary>How much battery does it use?</summary><p>The target is 5% or less per 8 hours of normal use, to be verified on a reference device during the pilot.</p></details>
+    <details class="reveal"><summary>Do my contacts need the app?</summary><p>No. They can receive SMS alerts, though the app gives them a loud full-screen alert and one-tap acknowledgment.</p></details>
+    <details class="reveal"><summary>Which languages?</summary><p>English first, with Amharic and Afaan Oromo support planned; Amharic is required before any wider rollout.</p></details>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="join">
+  <div class="container cta__inner reveal">
+    <div class="sos-wrap"><button class="sos sos--lg" tabindex="-1" aria-hidden="true">SOS</button></div>
+    <h2>Get Seman on your phone.</h2>
+    <a href="download.html" class="btn btn--pink btn--pill dl-btn" style="margin-top:8px">Download for Android</a><p style="margin-top:28px">Not ready yet? Leave your email and we&rsquo;ll tell you about the Hawassa pilot.</p>
+    <div class="join" id="joinForm">
+      <input type="email" id="joinEmail" placeholder="you@example.com" aria-label="Email address" />
+      <button class="btn btn--pink btn--pill" id="joinBtn">Notify me</button>
+    </div>
+    <p class="join__msg" id="joinMsg" role="status"></p>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <img src="assets/logo.png" alt="Seman" class="footer__logo" />
+    <p>Seman: Women Safety App &middot; Software Requirements Specification v1.1 &middot; Demo data on this page is illustrative and not real incidents.</p>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="js/map-demo.js"></script>
+</body>
+</html>
