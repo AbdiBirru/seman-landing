@@ -31,7 +31,7 @@
     const v = input.value.trim();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) {
       msg.textContent = 'Please enter a valid email address.';
-      msg.style.color = '#ffb5cc';
+      msg.style.color = '#ffc9a8';
       return;
     }
     // TODO: send `v` to your backend. Nothing is stored in this demo.
